@@ -15,9 +15,9 @@
   --artifact-bg: #fafaf8;
   --border: rgba(255,255,255,0.07);
   --border-dark: #e0d8ce;
-  --claude-orange: #da7756;
-  --claude-warm: #c96442;
-  --claude-cream: #f0e8de;
+  --angel-orange: #da7756;
+  --angel-warm: #c96442;
+  --angel-cream: #f0e8de;
   --text: #e8e2da;
   --text-dim: #8a8278;
   --text-dimmer: #5a5550;
@@ -54,9 +54,12 @@ html, body {
   display: flex; align-items: center; gap: 8px;
   padding: 8px 10px; margin-bottom: 8px;
 }
+.vouch-badge-container {
+  margin-top: auto;
+}
 .logo-mark {
   width: 26px; height: 26px;
-  background: var(--claude-orange); border-radius: 6px;
+  background: var(--angel-orange); border-radius: 6px;
   display: flex; align-items: center; justify-content: center;
   font-size: 13px; color: white; font-weight: 600; flex-shrink: 0;
 }
@@ -82,7 +85,7 @@ html, body {
   cursor: pointer; transition: background 0.15s;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.chat-item.active { background: rgba(218,119,86,0.12); color: var(--claude-cream); }
+.chat-item.active { background: rgba(218,119,86,0.12); color: var(--angel-cream); }
 .chat-item:not(.active):hover { background: rgba(255,255,255,0.04); }
 .chat-item-icon { font-size: 12px; opacity: 0.5; flex-shrink: 0; }
 
@@ -96,7 +99,7 @@ html, body {
   border: none; background: none; text-align: left; width: 100%;
 }
 .nav-prompt:hover { background: rgba(255,255,255,0.05); color: var(--text); }
-.nav-prompt.active-prompt { background: rgba(218,119,86,0.1); color: var(--claude-cream); }
+.nav-prompt.active-prompt { background: rgba(218,119,86,0.1); color: var(--angel-cream); }
 .nav-prompt-icon { font-size: 11px; opacity: 0.45; flex-shrink: 0; }
 
 /* AI vouches badge */
@@ -112,20 +115,20 @@ html, body {
 }
 .vouch-badge strong {
   display: block;
-  color: var(--claude-cream);
+  color: var(--angel-cream);
   font-size: 11px;
   margin-bottom: 2px;
   letter-spacing: 0.02em;
 }
 .vouch-stars {
-  color: var(--claude-orange);
+  color: var(--angel-orange);
   font-size: 10px;
   letter-spacing: 1px;
   margin-top: 4px;
 }
 
 .sidebar-bottom {
-  margin-top: auto; padding-top: 12px;
+  padding-top: 12px;
   border-top: 1px solid var(--border);
 }
 .user-row {
@@ -134,7 +137,7 @@ html, body {
 }
 .user-avatar {
   width: 28px; height: 28px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--claude-orange), #e8a882);
+  background: linear-gradient(135deg, var(--angel-orange), #e8a882);
   display: flex; align-items: center; justify-content: center;
   font-size: 12px; font-weight: 600; color: white; flex-shrink: 0;
 }
@@ -176,7 +179,7 @@ html, body {
   flex-shrink: 0; display: flex; align-items: center; justify-content: center;
   font-size: 13px; margin-top: 2px;
 }
-.msg-avatar.claude { background: var(--claude-orange); color: white; font-weight: 600; }
+.msg-avatar.angel { background: var(--angel-orange); color: white; font-weight: 600; }
 .msg-avatar.user-av {
   background: linear-gradient(135deg, #5a8dee, #8b5cf6);
   color: white; font-weight: 600; font-size: 11px;
@@ -197,13 +200,13 @@ html, body {
   background: var(--bubble-user); border: 1px solid rgba(255,255,255,0.05);
   border-radius: 12px 12px 4px 12px;
 }
-.msg.claude .msg-bubble { background: transparent; padding-left: 0; }
+.msg.angel .msg-bubble { background: transparent; padding-left: 0; }
 .msg-bubble p + p { margin-top: 8px; }
 
 .artifact-ref {
   display: inline-flex; align-items: center; gap: 7px;
   background: rgba(218,119,86,0.1); border: 1px solid rgba(218,119,86,0.25);
-  border-radius: 8px; padding: 8px 14px; font-size: 12px; color: var(--claude-cream);
+  border-radius: 8px; padding: 8px 14px; font-size: 12px; color: var(--angel-cream);
   margin-top: 10px; cursor: pointer; transition: background 0.15s;
 }
 .artifact-ref:hover { background: rgba(218,119,86,0.18); }
@@ -235,11 +238,11 @@ html, body {
 }
 .input-box textarea::placeholder { color: var(--text-dimmer); }
 .send-btn {
-  width: 32px; height: 32px; background: var(--claude-orange);
+  width: 32px; height: 32px; background: var(--angel-orange);
   border-radius: 8px; display: flex; align-items: center; justify-content: center;
   cursor: pointer; flex-shrink: 0; transition: background 0.2s; font-size: 14px; color: white;
 }
-.send-btn:hover { background: var(--claude-warm); }
+.send-btn:hover { background: var(--angel-warm); }
 .input-hint {
   font-size: 11px; color: var(--text-dimmer);
   text-align: center; margin-top: 8px; letter-spacing: 0.02em;
@@ -319,7 +322,7 @@ html, body {
   transition: all 0.2s ease; display: inline-block;
 }
 .final-node:hover {
-  background: var(--claude-warm); border-color: var(--claude-warm);
+  background: var(--angel-warm); border-color: var(--angel-warm);
   transform: rotate(-1.5deg) scale(1.04);
 }
 .final-node::after { content: ' →'; }
@@ -391,15 +394,17 @@ html, body {
     <button class="nav-prompt" onclick="triggerPrompt(this, 'hire')">
       <span class="nav-prompt-icon">✨</span> What happens if you hire Angel?
     </button>
-    <button class="nav-prompt" onclick="triggerPrompt(this, 'contact')" style="color:var(--claude-orange);font-weight:600;">
+    <button class="nav-prompt" onclick="triggerPrompt(this, 'contact')" style="color:var(--angel-orange);font-weight:600;">
       <span class="nav-prompt-icon">✉️</span> Hire Angel
     </button>
 
-    <!-- AI Vouch Badge -->
-    <div class="vouch-badge">
-      <strong>✦ We, AI, vouch for Angel.</strong>
-      She built this entire page using Cursor, Figma & Claude. We've seen her work. She's the real deal.
-      <div class="vouch-stars">★ ★ ★ ★ ★</div>
+    <div class="vouch-badge-container">
+      <!-- AI Vouch Badge -->
+      <div class="vouch-badge">
+        <strong>✦ We, AI, vouch for Angel.</strong>
+        She built this entire page using Cursor, Figma & Claude. We've seen her work. She's the real deal.
+        <div class="vouch-stars">★ ★ ★ ★ ★</div>
+      </div>
     </div>
 
     <div class="sidebar-bottom">
@@ -430,7 +435,7 @@ html, body {
         </div>
       </div>
 
-      <div class="msg claude">
+      <div class="msg angel">
         <div class="msg-avatar">
           <img src="pipi.png" width="32" height="32" />
         </div>
@@ -451,7 +456,7 @@ html, body {
         </div>
       </div>
 
-      <div class="msg claude">
+      <div class="msg angel">
         <div class="msg-avatar">
           <img src="pipi.png" width="32" height="32" />
         </div>
@@ -592,7 +597,7 @@ const sidebarResponses = {
   contact: {
     question: 'Hire Angel',
     answer: `<p>Let's make something. 🤝</p>
-<p>Reach Angel directly at <strong><a href="mailto:hi@angellei.com" style="color:var(--claude-cream)">hi@angellei.com</a></strong> or visit <a href="https://angellei.com" target="_blank" style="color:var(--claude-cream)">angellei.com</a>.</p>
+<p>Reach Angel directly at <strong><a href="mailto:hi@angellei.com" style="color:var(--angel-cream)">hi@angellei.com</a></strong> or visit <a href="https://angellei.com" target="_blank" style="color:var(--angel-cream)">angellei.com</a>.</p>
 <p>Tell her what you're building, what stage you're at, and what you're stuck on. She'll get back to you within a day.</p>
 <p><em>P.S. — She built this whole page herself. If you like how it feels, that's what hiring her gets you.</em></p>`
   }
@@ -606,7 +611,7 @@ function triggerPrompt(el, key) {
   const item = sidebarResponses[key];
   addMessage('user', item.question);
   showTyping(() => {
-    addMessage('claude', item.answer);
+    addMessage('angel', item.answer);
   });
 }
 
@@ -714,7 +719,7 @@ function sendMessage() {
   input.style.height = 'auto';
   addMessage('user', text);
   showTyping(() => {
-    addMessage('claude', `I'd love to answer that but Angel got tired building the backend and told us to take a vacation. She believes work-life balance matters even for us AI. This response is currently on a mandatory vacation in Bali. 🌴 Namaste.`);
+    addMessage('angel', `I'd love to answer that but Angel got tired building the backend and told us to take a vacation. She believes work-life balance matters even for us AI. This response is currently on a mandatory vacation in Bali. 🌴 Namaste.`);
     setTimeout(playBeachWaves, 300);
   });
 }
@@ -740,7 +745,7 @@ function addMessage(role, html) {
 function showTyping(cb) {
   const msgs = document.getElementById('chatMessages');
   const div = document.createElement('div');
-  div.className = 'msg claude';
+  div.className = 'msg angel';
   div.style.animationDelay = '0s';
   div.innerHTML = `<div class="msg-avatar"><img src="pipi.png" width="32" height="32" /></div><div class="msg-body"><div class="msg-name">Angel.AI</div><div class="msg-bubble"><div class="typing"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div></div>`;
   msgs.appendChild(div);
